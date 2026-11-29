@@ -1,0 +1,84 @@
+{
+  "asOf": "2026-11-29",
+  "state": "research_and_preparation; no submissions or funding",
+  "tracks": [
+    {
+      "id": "CAP-ANGEL",
+      "mission": "VIR-P0-06",
+      "target": "VANTEC",
+      "url": "https://www.vantec.ca/apply-to-pitch",
+      "kind": "angel",
+      "priority": 0,
+      "eligibility": "BC-headquartered tech company, confirm readiness and terms",
+      "next": "prepare concise pitch and verify upcoming intake",
+      "amountCAD": {
+        "min": 250000,
+        "max": 500000
+      },
+      "stage": "candidate"
+    },
+    {
+      "id": "CAP-VAP",
+      "mission": "VIR-P0-06",
+      "target": "BC Venture Acceleration Program",
+      "url": "https://www.bcacceleration.ca/apply-now/",
+      "kind": "accelerator",
+      "priority": 0,
+      "eligibility": "BC tech startup; delivery partner confirms",
+      "next": "contact New Ventures BC and check program costs",
+      "stage": "candidate"
+    },
+    {
+      "id": "CAP-IRAP",
+      "mission": "VIR-P0-06",
+      "target": "NRC IRAP",
+      "url": "https://nrc.canada.ca/en/support-technology-innovation/financial-support-technology-innovation/",
+      "kind": "non-dilutive",
+      "priority": 0,
+      "eligibility": "incorporated Canadian for-profit SME and eligible innovation project",
+      "next": "prepare R&D hypothesis, technical uncertainty, work plan and budget; confirm company identity",
+      "stage": "candidate"
+    },
+    {
+      "id": "CAP-LUGE",
+      "mission": "VIR-P0-06",
+      "target": "Luge Capital",
+      "url": "https://www.luge.vc/",
+      "kind": "VC",
+      "priority": 1,
+      "next": "develop strategic relationship with evidence-backed product and pipeline",
+      "stage": "candidate"
+    },
+    {
+      "id": "CAP-FINSEC",
+      "mission": "VIR-P0-06",
+      "target": "RBC FinSec",
+      "url": "https://cybersecurecatalyst.ca/finsec/",
+      "kind": "accelerator",
+      "priority": 1,
+      "next": "monitor next call; no open cohort claimed",
+      "stage": "monitor"
+    },
+    {
+      "id": "CAP-SRED",
+      "mission": "VIR-P0-06",
+      "target": "SR&ED",
+      "url": "https://www.canada.ca/en/revenue-agency/services/scientific-research-experimental-development-tax-incentive-program/sred-eligibility.html",
+      "kind": "tax incentive",
+      "priority": 1,
+      "next": "retain eligible technical uncertainty and experiment records; ordinary coding not presumed eligible",
+      "stage": "candidate"
+    }
+  ],
+  "evidenceRequirements": [
+    "actual contracting entity",
+    "IP ownership",
+    "cap table",
+    "verified team",
+    "private financial records",
+    "actual customer evidence",
+    "partner scope",
+    "costed runway",
+    "no invented traction"
+  ]
+}
