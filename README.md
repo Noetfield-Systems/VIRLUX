@@ -1,16 +1,16 @@
 # VIRLUX
 **Global business payments, intelligently connected.**
 
-Independent Canadian-origin B2B payment intelligence and orchestration venture. Partner-led, non-custodial initial model. This repository contains a public-safe venture baseline and a working, illustrative web prototype. No confirmed financial partner, customer, owned domain, registered status or revenue.
+Independent Canadian-origin B2B payment intelligence and orchestration venture. Partner-led, non-custodial initial model. This repository contains a public-safe venture baseline and a working illustrative web prototype and local inquiry backend. No confirmed financial partner, customer, owned domain, registered status or revenue.
 
 ## Start
-Open index.html via a local HTTP server (e.g. python3 -m http.server 8000), or deploy static assets. Run node --test tests/*.test.mjs (Node 20+). No credentials or paid services needed.
+Node 20+: npm test; npm start; open http://127.0.0.1:3000/request. Configure a private OPERATOR_TOKEN for authenticated operator access. See docs/LOCAL-RUN.md. Static preview alone does not accept inquiries.
 - docs/VENTURE.md — canonical venture strategy, business model canvas, economics and capital
 - docs/EXECUTION.md — acquisition, community, team, partnership and PMF playbooks
 - docs/ARCHITECTURE.md — product architecture, roadmap and activity boundaries
 - docs/EVIDENCE.md — sources, assumptions and live evidence register
 - docs/PARTNER.md — partner diligence and commercial terms
-- index.html — interactive illustrative quote comparison and workspace
+- index.html — interactive illustrative cost comparison
 - discovery.json — machine-readable capability manifest
 - llms.txt — agent-readable summary
 
@@ -22,3 +22,11 @@ Detailed business plan supplements; these supersede conflicting assumptions in v
 - [Competitive intelligence, pricing and positioning](docs/strategy/COMPETITIVE-INTELLIGENCE.md)
 - [Commercial model, financial scenarios and capital](docs/strategy/COMMERCIAL-FINANCE.md)
 - [Founder execution scorecard](docs/strategy/EXECUTION-SCORECARD.md)
+
+## Current canonical execution (v3)
+- [Agent instructions](AGENTS.md)
+- [Founder decision and conflict register](strategy/decision.json)
+- [Mission proposals](strategy/missions.json)
+- [Kavodax and startup benchmark](docs/strategy/KAVODAX-PATH.md)
+- [Local execution](docs/LOCAL-RUN.md)
+Local intake implemented; no production deployment or mission admission verified. Historical same-name agentic factory remains separate.
