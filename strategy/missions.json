@@ -44,7 +44,8 @@
         "documented revenue share and corridor terms",
         "one signed eligible arrangement target"
       ],
-      "evidence": []
+      "evidence": [],
+      "candidate_file": "strategy/partner-pipeline.json"
     },
     {
       "id": "VIR-P0-04",
@@ -52,12 +53,14 @@
       "owner_role": "commercial",
       "title": "Sell first scoped invoice workflow service",
       "depends_on": [],
-      "state": "ready",
+      "state": "order_workflow_committed; contracting_and_collection_pending",
       "acceptance": [
         "real contracting identity and merchant account",
         "accepted order",
         "delivered service",
-        "collected cash receipt"
+        "collected cash receipt",
+        "service catalog and proposed order",
+        "evidence-backed agreement, delivery and receipt records; independent bank reconciliation"
       ],
       "evidence": []
     },
@@ -87,9 +90,12 @@
       "acceptance": [
         "verify local accelerator eligibility",
         "three actual introductions or application receipts",
-        "three pilot interviews"
+        "three pilot interviews",
+        "eligible accelerator/grant application receipts or documented ineligibility",
+        "strategic angel conversation evidence"
       ],
-      "evidence": []
+      "evidence": [],
+      "candidate_file": "strategy/capital-pipeline.json"
     },
     {
       "id": "VIR-P1-01",
