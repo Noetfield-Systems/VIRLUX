@@ -2,3 +2,5 @@
 Canadian-origin B2B payment intelligence and workflow prototype.
 No live quotes, money movement, financial partner, custody or account access. Cost comparison uses user-entered assumptions, not provider rates. See discovery.json and docs/VENTURE.md. Do not submit confidential financial or identity data.
 Local inquiry prototype: /request and POST /api/requests. No verified production endpoint. Mission proposals: strategy/missions.json; canonical local decision: strategy/decision.json.
+
+Commercial service catalog: GET /api/offers. Operator-authenticated manual order records: /api/operator/orders. No checkout or live payment. Approved model: strategy/decision.json v4.0. Existing mission proposals unchanged in identity.
