@@ -1,10 +1,11 @@
 import http from 'node:http';
+import {offers,makeOrder,advanceOrder,summarizeOrders} from './commercial.mjs';
 import {readFile, mkdir, writeFile, rename} from 'node:fs/promises';
 import {resolve, dirname} from 'node:path';
 import {randomUUID,timingSafeEqual} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const base=dirname(fileURLToPath(import.meta.url));
-const allowed=new Map([['/','index.html'],['/calculator.mjs','calculator.mjs'],['/request','request.html'],['/discovery.json','discovery.json'],['/llms.txt','llms.txt'],['/workspace','workspace.html'],['/workspace.css','workspace.css'],['/workspace.mjs','workspace.mjs'],['/payment.mjs','payment.mjs'],['/operator','operator.html'],['/operator.mjs','operator.mjs']]);
+const allowed=new Map([['/','index.html'],['/calculator.mjs','calculator.mjs'],['/request','request.html'],['/discovery.json','discovery.json'],['/llms.txt','llms.txt'],['/workspace','workspace.html'],['/workspace.css','workspace.css'],['/workspace.mjs','workspace.mjs'],['/payment.mjs','payment.mjs'],['/operator','operator.html'],['/operator.mjs','operator.mjs'],['/offers','offers.html'],['/offers.mjs','offers.mjs']]);
 const types={html:'text/html; charset=utf-8',mjs:'text/javascript; charset=utf-8',json:'application/json',txt:'text/plain; charset=utf-8',css:'text/css; charset=utf-8'};
 const stages=['new','qualified','review_booked','partner_referred','closed','lost'];
 export function validateLead(x){
@@ -30,6 +31,7 @@ export function createServer({file=resolve(base,'data-private','leads.json'),tok
   const path=new URL(req.url,'http://localhost').pathname;
   try{
    if(req.method==='GET'&&path==='/api/health')return send(res,200,{ok:true,mode:'intake',livePayment:false});
+   if(req.method==='GET'&&path==='/api/offers')return send(res,200,{offers,indicative:true,checkout:false});
    if(req.method==='GET'&&path==='/api/capabilities')return send(res,200,{mode:'local-test',intake:true,livePayment:false,privacyContact:null});
    if(req.method==='POST'&&path==='/api/requests'){
     if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return send(res,415,{error:'JSON required'});
@@ -38,6 +40,15 @@ export function createServer({file=resolve(base,'data-private','leads.json'),tok
     let lead;try{lead=validateLead(await body(req))}catch(e){return send(res,400,{error:e.message})}
     const item=await change(rows=>{const row={id:randomUUID(),...lead,stage:'new',createdAt:new Date().toISOString()};rows.push(row);return row});
     return send(res,201,{id:item.id,stage:item.stage});
+   }
+   if(path==='/api/operator/orders'||path.startsWith('/api/operator/orders/')){
+    if(!authed(req))return send(res,401,{error:'Operator authorization required'});
+    if(req.method==='GET'&&path==='/api/operator/orders'){await serial;const orders=(await load()).flatMap(r=>r.orders||[]);return send(res,200,{orders,summary:summarizeOrders(orders)})}
+    let x;try{x=await body(req)}catch{return send(res,400,{error:'Invalid JSON'})}
+    try{
+      if(req.method==='POST'&&path==='/api/operator/orders'){const o=await change(rows=>{const lead=rows.find(r=>r.id===x.leadId);const o=makeOrder(lead,x.offerId,randomUUID(),new Date().toISOString());(lead.orders??=[]).push(o);return o});return send(res,201,o)}
+      if(req.method==='PATCH'){const id=path.split('/').at(-1);const o=await change(rows=>{const all=rows.flatMap(r=>r.orders||[]);const lead=rows.find(r=>r.orders?.some(v=>v.id===id));if(!lead)return null;const i=lead.orders.findIndex(v=>v.id===id);const next=advanceOrder(lead.orders[i],x.action,x.reference,new Date().toISOString());if(next.receiptRef&&all.some(v=>v.id!==id&&v.receiptRef===next.receiptRef))throw Error('Duplicate receipt reference');lead.orders[i]=next;return next});return send(res,o?200:404,o||{error:'Not found'})}
+    }catch(e){return send(res,400,{error:e.message})}
    }
    if(path==='/api/operator/requests'||path.startsWith('/api/operator/requests/')){
     if(!authed(req))return send(res,401,{error:'Operator authorization required'});
