@@ -30,3 +30,8 @@ Detailed business plan supplements; these supersede conflicting assumptions in v
 - [Kavodax and startup benchmark](docs/strategy/KAVODAX-PATH.md)
 - [Local execution](docs/LOCAL-RUN.md)
 Local intake implemented; no production deployment or mission admission verified. Historical same-name agentic factory remains separate.
+
+## v0.3 product activation
+- `/workspace`: browser sandbox for recipients, draft, illustrative quote, maker/checker, simulated handoff, activity and audit export.
+- `/operator`: token-authenticated inquiry operator console.
+- `infra/cloudflare`: isolated D1 and Worker implementation. See [release scope](docs/RELEASE.md). No real settlement or authenticated customer financial accounts. Public inquiry intake requires verified privacy contact and operator configuration; local tests use fictional data.
