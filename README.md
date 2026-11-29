@@ -15,3 +15,10 @@ Open index.html via a local HTTP server (e.g. python3 -m http.server 8000), or d
 - llms.txt — agent-readable summary
 
 Public repo: never commit real customer data, private contracts, secrets or confidential investor materials. No use of the former domain virlux.com.
+
+## Business strategy v2.0 (2026-11-29)
+Detailed business plan supplements; these supersede conflicting assumptions in v1, especially first-year base vs stretch.
+- [Market, ICP and prospect seeds](docs/strategy/MARKET-ICP.md)
+- [Competitive intelligence, pricing and positioning](docs/strategy/COMPETITIVE-INTELLIGENCE.md)
+- [Commercial model, financial scenarios and capital](docs/strategy/COMMERCIAL-FINANCE.md)
+- [Founder execution scorecard](docs/strategy/EXECUTION-SCORECARD.md)
