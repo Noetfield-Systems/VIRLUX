@@ -1,13 +1,17 @@
 # VIRLUX
-
 **Global business payments, intelligently connected.**
 
-Canadian-origin, independent B2B payment intelligence and orchestration venture. Initial market: Canadian businesses paying international suppliers and contractors. Partner-led, non-custodial operating model; no live financial execution or regulated status is represented until established.
+Independent Canadian-origin B2B payment intelligence and orchestration venture. Partner-led, non-custodial initial model. This repository contains a public-safe venture baseline and a working, illustrative web prototype. No confirmed financial partner, customer, owned domain, registered status or revenue.
 
-## Repository
-- `docs/VENTURE.md`: canonical venture blueprint and commercial hypotheses
-- `docs/EXECUTION.md`: acquisition, product, partnerships and evidence-driven milestones
-- `docs/ARCHITECTURE.md`: engineering and financial activity boundaries
-- `index.html`: public-facing product prototype
+## Start
+Open index.html via a local HTTP server (e.g. python3 -m http.server 8000), or deploy static assets. Run node --test tests/*.test.mjs (Node 20+). No credentials or paid services needed.
+- docs/VENTURE.md — canonical venture strategy, business model canvas, economics and capital
+- docs/EXECUTION.md — acquisition, community, team, partnership and PMF playbooks
+- docs/ARCHITECTURE.md — product architecture, roadmap and activity boundaries
+- docs/EVIDENCE.md — sources, assumptions and live evidence register
+- docs/PARTNER.md — partner diligence and commercial terms
+- index.html — interactive illustrative quote comparison and workspace
+- discovery.json — machine-readable capability manifest
+- llms.txt — agent-readable summary
 
-Status: initial reconstruction, November 29, 2026. No confirmed financial partner, customer, revenue, owned domain or live payment rail. Public repository: do not commit customer data, private contracts or secrets.
+Public repo: never commit real customer data, private contracts, secrets or confidential investor materials. No use of the former domain virlux.com.
