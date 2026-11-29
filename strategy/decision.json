@@ -1,5 +1,5 @@
 {
-  "version": "3.1",
+  "version": "4.0",
   "date": "2026-11-29",
   "scope": "independent VIRLUX payment venture",
   "primaryBenchmark": "Kavodax",
@@ -47,7 +47,7 @@
     "productionDeployment": null,
     "collectedRevenue": null
   },
-  "authority": "Founder current direction; implementation details are proposals until verified",
+  "authority": "Founder approved dual-engine direction in current conversation 2026-11-29; targets and terms remain hypotheses until verified",
   "historicalScope": {
     "date": "2026-05-30",
     "founder": "Kavodax-style independent Vancouver B2B FX and SME payments; original 1% hypothesis; Interac/wire and partner-managed USDC; KYB/KYC, maker-checker, audit and mirrored ledger; no affiliation or copied identity",
@@ -63,5 +63,43 @@
       "profile/company settings"
     ],
     "current": "v0.3 browser-only payment workflow; no balances, KYB, authenticated customer account, or live rails; historical source repo inaccessible"
+  },
+  "approvedModel": {
+    "cashFlow": [
+      "paid scoped non-financial workflow implementation",
+      "contractual FX/payment referral and partner revenue"
+    ],
+    "ventureGrowth": [
+      "proprietary invoice-to-payment orchestration",
+      "partner-managed fiat/stablecoin adapters",
+      "reconciliation",
+      "embedded API"
+    ],
+    "capital": "angel/strategic capital and eligible non-dilutive R&D in parallel, no financing dependency for permitted sales",
+    "resourceAllocation": {
+      "sales": 30,
+      "product": 30,
+      "financialPartners": 20,
+      "capitalAndGrants": 15,
+      "teamAndCommunity": 5
+    },
+    "targets": {
+      "first30Days": {
+        "receiptCAD": [
+          500,
+          2500
+        ],
+        "reviews": 10,
+        "pilots": 3,
+        "partnerContacts": 5
+      },
+      "day90RepeatBase": [
+        3,
+        5
+      ],
+      "yearOneActiveBase": 25,
+      "yearOneStretch": 100
+    },
+    "noProprietaryStablecoin": true
   }
 }
