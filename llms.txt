@@ -1,3 +1,4 @@
 # VIRLUX
 Canadian-origin B2B payment intelligence and workflow prototype.
 No live quotes, money movement, financial partner, custody or account access. Cost comparison uses user-entered assumptions, not provider rates. See discovery.json and docs/VENTURE.md. Do not submit confidential financial or identity data.
+Local inquiry prototype: /request and POST /api/requests. No verified production endpoint. Mission proposals: strategy/missions.json; canonical local decision: strategy/decision.json.
