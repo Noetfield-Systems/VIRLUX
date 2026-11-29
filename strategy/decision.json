@@ -1,0 +1,51 @@
+{
+  "version": "3.0",
+  "date": "2026-11-29",
+  "scope": "independent VIRLUX payment venture",
+  "primaryBenchmark": "Kavodax",
+  "secondaryBenchmarks": [
+    "YouSend",
+    "Stater",
+    "Cybrid",
+    "Venn",
+    "Wise Business"
+  ],
+  "product": "Canadian SME cross-border payments with optional partner-managed stablecoin settlement",
+  "initialOperatingModel": "partner-first; no custody by VIRLUX",
+  "initialICP": "Canadian SMEs with recurring overseas supplier or contractor payments; Metro Vancouver importers are first test, not exclusive market",
+  "pricing": {
+    "historicalCustomerFeeBps": 100,
+    "decision": "test transparent all-in quotes; do not claim fixed price or collected yield",
+    "yieldScenariosBps": [
+      10,
+      20,
+      35
+    ]
+  },
+  "preserve": [
+    "independent identity, customer relationships, data and accounting",
+    "Kavodax-style simple payment experience",
+    "institutional access, accelerator and partner acquisition in parallel",
+    "Noetfield/TrustField separate scope"
+  ],
+  "supersedes": [
+    "generic importer-only product framing",
+    "Stripe as launch-stage peer",
+    "unconditional 100 bps price",
+    "year-one 100 customers as base"
+  ],
+  "conflicts": [
+    {
+      "id": "HIST-01",
+      "description": "Prior same-name agentic-only lineage versus current payments revival; new repo dedicated to current venture, historical deployment/data not repurposed.",
+      "state": "local_scope_resolved; upstream registry reconciliation pending"
+    }
+  ],
+  "facts": {
+    "financialPartner": null,
+    "livePayment": false,
+    "productionDeployment": null,
+    "collectedRevenue": null
+  },
+  "authority": "Founder current direction; implementation details are proposals until verified"
+}
