@@ -9,7 +9,7 @@
       "owner_role": "engineering",
       "title": "Publish customer-facing payment preview and private intake",
       "depends_on": [],
-      "state": "implementation_pending_deploy",
+      "state": "code_committed_release_pending",
       "acceptance": [
         "public URL",
         "valid submission persisted",
@@ -67,7 +67,7 @@
       "owner_role": "product",
       "title": "Implement invoice to partner payment handoff",
       "depends_on": [],
-      "state": "ready",
+      "state": "sandbox_workflow_committed_live_integration_pending",
       "acceptance": [
         "organization RBAC",
         "invoice and beneficiary validation",
