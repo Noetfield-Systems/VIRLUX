@@ -35,3 +35,8 @@ Local intake implemented; no production deployment or mission admission verified
 - `/workspace`: browser sandbox for recipients, draft, illustrative quote, maker/checker, simulated handoff, activity and audit export.
 - `/operator`: token-authenticated inquiry operator console.
 - `infra/cloudflare`: isolated D1 and Worker implementation. See [release scope](docs/RELEASE.md). No real settlement or authenticated customer financial accounts. Public inquiry intake requires verified privacy contact and operator configuration; local tests use fictional data.
+
+## v0.4 Founder-approved dual-engine activation
+- `/offers`: indicative non-financial service catalog; `/request` supports routing by inquiry type.
+- `/operator`: inquiry inbox, proposed service orders and evidence-based order transitions. Operator-recorded receipts are not independently verified bank settlement.
+- `strategy/decision.json` v4.0 is the approved model; `strategy/capital-pipeline.json`, `strategy/partner-pipeline.json`, `docs/strategy/CAPITAL-EXECUTION.md` are execution inputs for existing mission IDs. No actual application, partner, customer or payment is claimed. No new scheduler.
