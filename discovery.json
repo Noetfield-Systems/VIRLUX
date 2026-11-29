@@ -1,7 +1,7 @@
 {
   "name": "VIRLUX",
-  "version": "0.1.0",
-  "stage": "prototype",
+  "version": "0.2.0",
+  "stage": "local-intake",
   "description": "Canadian B2B payment intelligence and workflow",
   "capabilities": [
     {
@@ -12,6 +12,12 @@
     {
       "id": "review-summary",
       "mode": "local-download"
+    },
+    {
+      "id": "commercial-inquiry",
+      "mode": "local-backend",
+      "path": "/api/requests",
+      "productionVerified": false
     }
   ],
   "livePayment": false,
