@@ -4,8 +4,8 @@ import {resolve, dirname} from 'node:path';
 import {randomUUID,timingSafeEqual} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const base=dirname(fileURLToPath(import.meta.url));
-const allowed=new Map([['/','index.html'],['/calculator.mjs','calculator.mjs'],['/request','request.html'],['/discovery.json','discovery.json'],['/llms.txt','llms.txt']]);
-const types={html:'text/html; charset=utf-8',mjs:'text/javascript; charset=utf-8',json:'application/json',txt:'text/plain; charset=utf-8'};
+const allowed=new Map([['/','index.html'],['/calculator.mjs','calculator.mjs'],['/request','request.html'],['/discovery.json','discovery.json'],['/llms.txt','llms.txt'],['/workspace','workspace.html'],['/workspace.css','workspace.css'],['/workspace.mjs','workspace.mjs'],['/payment.mjs','payment.mjs'],['/operator','operator.html'],['/operator.mjs','operator.mjs']]);
+const types={html:'text/html; charset=utf-8',mjs:'text/javascript; charset=utf-8',json:'application/json',txt:'text/plain; charset=utf-8',css:'text/css; charset=utf-8'};
 const stages=['new','qualified','review_booked','partner_referred','closed','lost'];
 export function validateLead(x){
  if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Invalid request');
@@ -30,6 +30,7 @@ export function createServer({file=resolve(base,'data-private','leads.json'),tok
   const path=new URL(req.url,'http://localhost').pathname;
   try{
    if(req.method==='GET'&&path==='/api/health')return send(res,200,{ok:true,mode:'intake',livePayment:false});
+   if(req.method==='GET'&&path==='/api/capabilities')return send(res,200,{mode:'local-test',intake:true,livePayment:false,privacyContact:null});
    if(req.method==='POST'&&path==='/api/requests'){
     if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return send(res,415,{error:'JSON required'});
     const ip=req.socket.remoteAddress||'unknown',now=Date.now();for(const [key,v] of rate)if(now-v.start>60000)rate.delete(key);
