@@ -1,5 +1,5 @@
 {
-  "version": "3.0",
+  "version": "3.1",
   "date": "2026-11-29",
   "scope": "independent VIRLUX payment venture",
   "primaryBenchmark": "Kavodax",
@@ -47,5 +47,21 @@
     "productionDeployment": null,
     "collectedRevenue": null
   },
-  "authority": "Founder current direction; implementation details are proposals until verified"
+  "authority": "Founder current direction; implementation details are proposals until verified",
+  "historicalScope": {
+    "date": "2026-05-30",
+    "founder": "Kavodax-style independent Vancouver B2B FX and SME payments; original 1% hypothesis; Interac/wire and partner-managed USDC; KYB/KYC, maker-checker, audit and mirrored ledger; no affiliation or copied identity",
+    "originalMvp": [
+      "business authentication",
+      "CAD/USD account views",
+      "FX calculator",
+      "send payment",
+      "recipients",
+      "activity/search/export",
+      "notifications",
+      "templates",
+      "profile/company settings"
+    ],
+    "current": "v0.3 browser-only payment workflow; no balances, KYB, authenticated customer account, or live rails; historical source repo inaccessible"
+  }
 }
