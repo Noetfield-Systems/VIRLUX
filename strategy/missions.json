@@ -1,0 +1,129 @@
+{
+  "schema": "virlux.mission-proposals.v1",
+  "venture": "VIRLUX",
+  "dispatch": "existing Company OS / Founder OS; this file is not a scheduler or proof of admission",
+  "missions": [
+    {
+      "id": "VIR-P0-01",
+      "priority": 0,
+      "owner_role": "engineering",
+      "title": "Publish customer-facing payment preview and private intake",
+      "depends_on": [],
+      "state": "implementation_pending_deploy",
+      "acceptance": [
+        "public URL",
+        "valid submission persisted",
+        "operator authenticated readback",
+        "browser and CI receipts"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "VIR-P0-02",
+      "priority": 0,
+      "owner_role": "commercial",
+      "title": "Qualify first 100 Canadian SME accounts and 20 distribution candidates",
+      "depends_on": [],
+      "state": "ready",
+      "acceptance": [
+        "100 researched accounts with source",
+        "20 channel candidates",
+        "verified relevance and permitted contact basis"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "VIR-P0-03",
+      "priority": 0,
+      "owner_role": "partnerships",
+      "title": "Request five financial partner terms",
+      "depends_on": [],
+      "state": "ready",
+      "acceptance": [
+        "five actual contact receipts",
+        "documented revenue share and corridor terms",
+        "one signed eligible arrangement target"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "VIR-P0-04",
+      "priority": 0,
+      "owner_role": "commercial",
+      "title": "Sell first scoped invoice workflow service",
+      "depends_on": [],
+      "state": "ready",
+      "acceptance": [
+        "real contracting identity and merchant account",
+        "accepted order",
+        "delivered service",
+        "collected cash receipt"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "VIR-P0-05",
+      "priority": 0,
+      "owner_role": "product",
+      "title": "Implement invoice to partner payment handoff",
+      "depends_on": [],
+      "state": "ready",
+      "acceptance": [
+        "organization RBAC",
+        "invoice and beneficiary validation",
+        "quote expiry and approvals",
+        "sandbox partner status",
+        "no false settlement"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "VIR-P0-06",
+      "priority": 0,
+      "owner_role": "ecosystem",
+      "title": "Kavodax-style ecosystem access and founding cohort",
+      "depends_on": [],
+      "state": "ready",
+      "acceptance": [
+        "verify local accelerator eligibility",
+        "three actual introductions or application receipts",
+        "three pilot interviews"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "VIR-P1-01",
+      "priority": 1,
+      "owner_role": "payments",
+      "title": "Complete first real partner-settled payment and commission",
+      "depends_on": [
+        "VIR-P0-03",
+        "VIR-P0-05"
+      ],
+      "state": "waiting_dependency",
+      "acceptance": [
+        "signed partner scope",
+        "provider settlement reference",
+        "reconciliation and collected commission"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "VIR-P1-02",
+      "priority": 1,
+      "owner_role": "growth",
+      "title": "Prove repeat cohort and contribution margin",
+      "depends_on": [
+        "VIR-P1-01"
+      ],
+      "state": "waiting_dependency",
+      "acceptance": [
+        "3-5 repeat accounts base",
+        "60% repeat among due customers target",
+        "positive contribution",
+        "three actual channel introductions"
+      ],
+      "evidence": []
+    }
+  ]
+}
