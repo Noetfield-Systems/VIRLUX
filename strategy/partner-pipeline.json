@@ -1,0 +1,51 @@
+{
+  "asOf": "2026-11-29",
+  "mission": "VIR-P0-03",
+  "status": "candidate research only",
+  "candidates": [
+    {
+      "name": "OFX",
+      "url": "https://www.ofx.com/en-ca/partner-with-us/referral-program/",
+      "route": "referral",
+      "priority": 0
+    },
+    {
+      "name": "Corpay",
+      "url": "https://www.corpay.com/cross-border/integrated-partnerships",
+      "route": "referral / embedded",
+      "priority": 0
+    },
+    {
+      "name": "Xe",
+      "url": "https://www.xe.com/en-ca/business/partnerships/",
+      "route": "referral / platform",
+      "priority": 1
+    },
+    {
+      "name": "Wise",
+      "url": "https://wise.com/partner/business-partnerships",
+      "route": "business partnerships",
+      "priority": 1
+    },
+    {
+      "name": "Cybrid",
+      "url": "https://www.cybrid.xyz/",
+      "route": "embedded infrastructure candidate",
+      "priority": 1
+    }
+  ],
+  "comparisonFields": [
+    "eligible CAD corridors",
+    "actual scope",
+    "registration responsibilities",
+    "setup/minimum fees",
+    "fee share base",
+    "effective collected bps",
+    "attribution and customer data rights",
+    "payout cadence",
+    "API/sandbox access",
+    "returns and disputes"
+  ],
+  "next": "request written terms through actual authorized contact identity; no exclusivity or spend by default",
+  "signed": []
+}
