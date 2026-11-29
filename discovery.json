@@ -1,6 +1,6 @@
 {
   "name": "VIRLUX",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "stage": "sandbox",
   "description": "Canadian B2B payment intelligence and workflow",
   "capabilities": [
@@ -29,6 +29,18 @@
       "id": "operator-inbox",
       "path": "/operator",
       "mode": "authenticated-api",
+      "productionVerified": false
+    },
+    {
+      "id": "service-catalog",
+      "path": "/api/offers",
+      "mode": "indicative",
+      "checkout": false
+    },
+    {
+      "id": "service-orders",
+      "path": "/api/operator/orders",
+      "mode": "operator-authenticated-manual-records",
       "productionVerified": false
     }
   ],
