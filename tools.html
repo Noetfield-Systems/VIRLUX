@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="VIRLUX free tools: corridor cost comparison, x402 testnet quote viewer, live status. No signup."><title>VIRLUX | Free tools</title><link rel="stylesheet" href="/workspace.css"></head>
+<body><header><a class="brand" href="/">VIRLUX<span>.</span></a><span class="tag">FREE TOOLS · NO SIGNUP · SANDBOX</span></header>
+<main style="max-width:1100px;margin:auto">
+<h1>Free tools, real API.</h1>
+<p>Illustrative comparison on your own assumptions — not provider rates, not a quote, no money moves. Zero users/revenue platform-wide today.</p>
+<section class="panel"><h2>1 · Corridor cost comparison</h2>
+<label>Amount (CAD)<input id="amount" type="number" value="25000" min="1"></label>
+<label>Your current all-in cost %<input id="currentPct" type="number" value="2.4" step="0.1" min="0"></label>
+<label>Comparison all-in cost %<input id="comparePct" type="number" value="1.1" step="0.1" min="0"></label>
+<button class="primary" id="runCompare" type="button">Compare ↗</button>
+<pre id="compareResult" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>
+<section class="panel"><h2>2 · x402 testnet quote + live status</h2>
+<p>Reads <code>GET /api/x402</code>, <code>GET /api/pricing</code> and <code>GET /api/status</code> from the live service. Simulated/testnet only.</p>
+<button class="primary" id="loadLive" type="button">Load live quote + status ↗</button>
+<pre id="liveResult" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>
+<p><a href="/">← VIRLUX home</a> · <a href="/evidence">Evidence</a> · <a href="/workspace">Workspace</a> · <a href="/pay">x402 checkout</a></p>
+</main><script type="module" src="/tools.mjs"></script></body></html>

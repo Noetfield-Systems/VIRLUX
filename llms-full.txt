@@ -1,4 +1,4 @@
-# VIRLUX — full agent-readable summary (v0.5.0)
+# VIRLUX — full agent-readable summary (v0.6.0)
 
 ## What VIRLUX is
 Independent Canadian-origin B2B payment intelligence and orchestration venture:
@@ -38,3 +38,4 @@ founder/partner-gated (see docs/PAYMENTS.md and ACTIONS.md in the repo).
 Do not submit confidential financial or identity data. Do not send real funds.
 Testnet amounts have no monetary value. Illustrative quotes are not provider
 rates. A simulated receipt creates no entitlement.
+Evidence page: /evidence · Free tools: /tools · Pricing API: GET /api/pricing · Agent card: /.well-known/agent.json

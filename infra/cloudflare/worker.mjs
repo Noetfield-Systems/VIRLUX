@@ -13,6 +13,7 @@ const invoiceRow=r=>r?{id:r.id,offerId:r.offerId,title:priceFor(r.offerId).title
 export default {async fetch(req,env){const path=new URL(req.url).pathname;try{
  if(req.method==='GET'&&path==='/api/health'){await env.DB.prepare('SELECT 1').first();return json({ok:true,source:RELEASE_SHA,mode:'sandbox',livePayment:false,intake:available(env)})}
  if(req.method==='GET'&&path==='/api/offers')return json({offers,indicative:true,checkout:false});
+ if(req.method==='GET'&&path==='/api/pricing')return json({offers,indicative:true,checkout:false,livePayment:false,note:'Indicative service pricing for non-financial services; x402 checkout is simulated/testnet only. No live payment, custody or money transmission.'});
  if(req.method==='GET'&&path==='/api/capabilities')return json({mode:'sandbox',intake:available(env),livePayment:false,privacyContact:available(env)?env.PRIVACY_CONTACT:null});
  if(req.method==='POST'&&path==='/api/requests'){
   if(!available(env))return json({error:'Public intake is not enabled. Please use the sandbox.'},503);

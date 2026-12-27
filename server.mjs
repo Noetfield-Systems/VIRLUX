@@ -8,7 +8,7 @@ import {resolve, dirname} from 'node:path';
 import {randomUUID,timingSafeEqual} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const base=dirname(fileURLToPath(import.meta.url));
-const allowed=new Map([['/','index.html'],['/calculator.mjs','calculator.mjs'],['/request','request.html'],['/discovery.json','discovery.json'],['/llms.txt','llms.txt'],['/workspace','workspace.html'],['/workspace.css','workspace.css'],['/workspace.mjs','workspace.mjs'],['/payment.mjs','payment.mjs'],['/operator','operator.html'],['/operator.mjs','operator.mjs'],['/offers','offers.html'],['/offers.mjs','offers.mjs'],['/pay','pay.html'],['/pay.mjs','pay.mjs'],['/x402.mjs','x402.mjs'],['/openapi.json','openapi.json'],['/llms-full.txt','llms-full.txt'],['/robots.txt','robots.txt'],['/sitemap.xml','sitemap.xml'],['/.well-known/mcp.json','.well-known/mcp.json']]);
+const allowed=new Map([['/','index.html'],['/calculator.mjs','calculator.mjs'],['/request','request.html'],['/discovery.json','discovery.json'],['/llms.txt','llms.txt'],['/workspace','workspace.html'],['/workspace.css','workspace.css'],['/workspace.mjs','workspace.mjs'],['/payment.mjs','payment.mjs'],['/operator','operator.html'],['/operator.mjs','operator.mjs'],['/offers','offers.html'],['/offers.mjs','offers.mjs'],['/pay','pay.html'],['/pay.mjs','pay.mjs'],['/x402.mjs','x402.mjs'],['/openapi.json','openapi.json'],['/llms-full.txt','llms-full.txt'],['/robots.txt','robots.txt'],['/sitemap.xml','sitemap.xml'],['/.well-known/mcp.json','.well-known/mcp.json'],['/.well-known/agent.json','.well-known/agent.json'],['/evidence','evidence.html'],['/tools','tools.html'],['/tools.mjs','tools.mjs']]);
 const types={xml:'application/xml; charset=utf-8',html:'text/html; charset=utf-8',mjs:'text/javascript; charset=utf-8',json:'application/json',txt:'text/plain; charset=utf-8',css:'text/css; charset=utf-8'};
 const stages=['new','qualified','review_booked','partner_referred','closed','lost'];
 export function validateLead(x){
@@ -35,6 +35,7 @@ export function createServer({file=resolve(base,'data-private','leads.json'),tok
   try{
    if(req.method==='GET'&&path==='/api/health')return send(res,200,{ok:true,mode:'intake',livePayment:false});
    if(req.method==='GET'&&path==='/api/offers')return send(res,200,{offers,indicative:true,checkout:false});
+   if(req.method==='GET'&&path==='/api/pricing')return send(res,200,{offers,indicative:true,checkout:false,livePayment:false,note:'Indicative service pricing for non-financial services; x402 checkout is simulated/testnet only. No live payment, custody or money transmission.'});
    if(req.method==='GET'&&path==='/api/capabilities')return send(res,200,{mode:'local-test',intake:true,livePayment:false,privacyContact:null});
    if(req.method==='POST'&&path==='/api/requests'){
     if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return send(res,415,{error:'JSON required'});
