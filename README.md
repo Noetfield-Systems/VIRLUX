@@ -40,3 +40,12 @@ Local intake implemented; no production deployment or mission admission verified
 - `/offers`: indicative non-financial service catalog; `/request` supports routing by inquiry type.
 - `/operator`: inquiry inbox, proposed service orders and evidence-based order transitions. Operator-recorded receipts are not independently verified bank settlement.
 - `strategy/decision.json` v4.0 is the approved model; `strategy/capital-pipeline.json`, `strategy/partner-pipeline.json`, `docs/strategy/CAPITAL-EXECUTION.md` are execution inputs for existing mission IDs. No actual application, partner, customer or payment is claimed. No new scheduler.
+
+## v0.5 live platform + foreign payment rail (2026-12-26)
+Additive upgrade, original hero/design preserved: `/pay` x402 checkout
+(Base Sepolia test USDC, exact scheme; simulated until `VIRLUX_X402_PAYTO`
+is set), `GET /api/x402`, invoice + on-chain receipt verification,
+HTTP 402 protected resource, MCP at `/mcp` + `/.well-known/mcp.json`,
+`/openapi.json`, `/llms-full.txt`, `/api/status` (honest zero state).
+See docs/PAYMENTS.md, DECISIONS.md, ACTIONS.md, docs/grants/ (ranked
+grant/foreign-funding paths + drafts, nothing submitted).

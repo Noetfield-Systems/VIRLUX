@@ -1,0 +1,40 @@
+# VIRLUX — full agent-readable summary (v0.5.0)
+
+## What VIRLUX is
+Independent Canadian-origin B2B payment intelligence and orchestration venture:
+comparable all-in cost intelligence, invoice-to-payment workflow with
+maker/checker approvals and audit, and a planned partner-led model where a
+contracted authorized provider (MSB/PSP) executes regulated payment activity.
+VIRLUX does not hold client funds, and offers no banking, custody, currency
+exchange or money transmission. No token exists or is sold.
+
+## Honest state
+Sandbox/testnet platform. Zero verified users, customers, revenue, financial
+partners or licences. No registered entity or owned domain is represented.
+Regulated execution, real-money checkout and merchant onboarding are
+founder/partner-gated (see docs/PAYMENTS.md and ACTIONS.md in the repo).
+
+## Free self-serve surface
+- / — landing + illustrative cost comparison (user-entered assumptions)
+- /workspace — browser sandbox: recipients, payment draft, illustrative quote,
+  maker/checker, simulated partner handoff, audit export (fictional data only)
+- /offers — indicative non-financial service catalog (CAD 0 / 500 / 750)
+- /pay — x402 checkout for those services on Base Sepolia testnet
+  (test USDC, exact scheme); simulated invoices/receipts until the operator
+  receiving address is configured. Payment goes payer -> operator directly;
+  VIRLUX holds no funds.
+- /request — business inquiry (only enabled with a verified privacy contact)
+
+## Machine-readable API
+- GET /api/health, GET /api/status, GET /api/offers, GET /api/capabilities
+- GET /api/x402 — x402 config + testnet prices
+- POST /api/x402/invoices {offerId} — invoice + payment requirements
+- POST /api/x402/invoices/{id}/verify {txHash} — on-chain receipt verification
+- GET /api/x402/protected/cost-review-pack — HTTP 402 x402 resource
+- POST /mcp — MCP JSON-RPC, read/prepare tools only
+- /.well-known/mcp.json, /openapi.json, /discovery.json, /llms.txt
+
+## Rules for agents
+Do not submit confidential financial or identity data. Do not send real funds.
+Testnet amounts have no monetary value. Illustrative quotes are not provider
+rates. A simulated receipt creates no entitlement.

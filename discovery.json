@@ -1,6 +1,6 @@
 {
   "name": "VIRLUX",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "stage": "sandbox",
   "description": "Canadian B2B payment intelligence and workflow",
   "capabilities": [
@@ -42,11 +42,36 @@
       "path": "/api/operator/orders",
       "mode": "operator-authenticated-manual-records",
       "productionVerified": false
+    },
+    {
+      "id": "x402-testnet-checkout",
+      "path": "/pay",
+      "api": "/api/x402",
+      "mode": "base-sepolia-testnet-or-simulated",
+      "liveFinancialExecution": false
+    },
+    {
+      "id": "mcp",
+      "path": "/mcp",
+      "card": "/.well-known/mcp.json",
+      "mode": "read-prepare-only"
+    },
+    {
+      "id": "openapi",
+      "path": "/openapi.json"
+    },
+    {
+      "id": "status",
+      "path": "/api/status",
+      "mode": "honest-zero-state"
     }
   ],
   "livePayment": false,
   "contact": null,
-  "openapi": null,
-  "mcp": null,
-  "a2a": null
+  "openapi": "/openapi.json",
+  "mcp": "/.well-known/mcp.json",
+  "a2a": null,
+  "users": 0,
+  "revenue": 0,
+  "financialPartners": 0
 }
