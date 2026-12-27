@@ -10,7 +10,7 @@ export const MCP_TOOLS = Object.freeze([
 ]);
 export function mcpCard(origin) {
   return {
-    name: 'virlux', version: '0.5.0', protocol: 'mcp', transport: 'streamable-http',
+    name: 'virlux', version: '0.6.0', protocol: 'mcp', transport: 'streamable-http',
     endpoint: (origin || '') + '/mcp',
     description: 'VIRLUX B2B payment-intelligence sandbox: cost comparison, service catalog, x402 testnet payment requirements. Read/prepare only; no live money movement, custody, quotes or accounts.',
     tools: MCP_TOOLS.map(t => t.name), livePayment: false, mode: 'sandbox-testnet',
@@ -21,7 +21,7 @@ export function handleMcp(body, ctx) {
   const fail = (id, code, message) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } });
   if (!body || typeof body !== 'object') return fail(null, -32700, 'Parse error');
   const { id, method, params } = body;
-  if (method === 'initialize') return reply(id, { protocolVersion: '2025-03-26', capabilities: { tools: {} }, serverInfo: { name: 'virlux', version: '0.5.0' } });
+  if (method === 'initialize') return reply(id, { protocolVersion: '2025-03-26', capabilities: { tools: {} }, serverInfo: { name: 'virlux', version: '0.6.0' } });
   if (method === 'notifications/initialized') return null;
   if (method === 'tools/list') return reply(id, { tools: MCP_TOOLS });
   if (method === 'ping') return reply(id, {});
@@ -39,7 +39,7 @@ export function handleMcp(body, ctx) {
 }
 export function platformStatus({ payTo, source } = {}) {
   return {
-    service: 'virlux', version: '0.5.0', mode: 'sandbox-testnet', livePayment: false,
+    service: 'virlux', version: '0.6.0', mode: 'sandbox-testnet', livePayment: false,
     source: source || null,
     users: 0, revenue: 0, customers: 0, financialPartners: 0, licences: [],
     custody: 'none', token: 'none',

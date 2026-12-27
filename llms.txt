@@ -6,3 +6,4 @@ Local inquiry prototype: /request and POST /api/requests. No verified production
 Commercial service catalog: GET /api/offers. Operator-authenticated manual order records: /api/operator/orders. No checkout or live payment. Approved model: strategy/decision.json v4.0. Existing mission proposals unchanged in identity.
 
 v0.5 live platform: /workspace sandbox, /offers catalog, /pay x402 testnet checkout (Base Sepolia test USDC; simulated until operator payTo is configured), GET /api/x402, POST /api/x402/invoices, MCP POST /mcp (tools: virlux_cost_compare, virlux_offers, virlux_x402_quote, virlux_status), /.well-known/mcp.json, /openapi.json, /api/status, /api/health. Zero users, revenue, customers, financial partners or licences. No custody, token, banking, FX or money transmission.
+Evidence page: /evidence · Free tools: /tools · Pricing API: GET /api/pricing · Agent card: /.well-known/agent.json

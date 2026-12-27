@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "VIRLUX Platform API",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "description": "Canadian-origin B2B payment intelligence sandbox. x402 testnet checkout for non-financial services. No live money movement, custody, banking, FX or money transmission. Zero verified users, revenue, partners or licences."
   },
   "servers": [
