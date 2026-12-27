@@ -1,0 +1,206 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "VIRLUX Platform API",
+    "version": "0.5.0",
+    "description": "Canadian-origin B2B payment intelligence sandbox. x402 testnet checkout for non-financial services. No live money movement, custody, banking, FX or money transmission. Zero verified users, revenue, partners or licences."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health + mode",
+        "responses": {
+          "200": {
+            "description": "ok, sandbox/testnet, livePayment false"
+          }
+        }
+      }
+    },
+    "/api/status": {
+      "get": {
+        "summary": "Honest platform status (zero users/revenue/partners)",
+        "responses": {
+          "200": {
+            "description": "status"
+          }
+        }
+      }
+    },
+    "/api/offers": {
+      "get": {
+        "summary": "Indicative non-financial service catalog",
+        "responses": {
+          "200": {
+            "description": "offers"
+          }
+        }
+      }
+    },
+    "/api/capabilities": {
+      "get": {
+        "summary": "Intake/payment capabilities",
+        "responses": {
+          "200": {
+            "description": "capabilities"
+          }
+        }
+      }
+    },
+    "/api/x402": {
+      "get": {
+        "summary": "x402 testnet configuration and prices",
+        "responses": {
+          "200": {
+            "description": "config"
+          }
+        }
+      }
+    },
+    "/api/x402/invoices": {
+      "post": {
+        "summary": "Create x402 invoice (testnet or simulated)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "offerId"
+                ],
+                "properties": {
+                  "offerId": {
+                    "type": "string",
+                    "enum": [
+                      "platform_test",
+                      "workflow_setup",
+                      "workflow_plus"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "invoice with payment requirements"
+          }
+        }
+      }
+    },
+    "/api/x402/invoices/{id}": {
+      "get": {
+        "summary": "Read invoice",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "invoice"
+          },
+          "404": {
+            "description": "not found"
+          }
+        }
+      }
+    },
+    "/api/x402/invoices/{id}/verify": {
+      "post": {
+        "summary": "Verify Base Sepolia tx hash (or simulated demo) and issue receipt",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "txHash": {
+                    "type": "string"
+                  },
+                  "simulated": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "receipt"
+          },
+          "400": {
+            "description": "verification failed"
+          }
+        }
+      }
+    },
+    "/api/x402/protected/cost-review-pack": {
+      "get": {
+        "summary": "x402-protected resource; 402 until a paid invoice id is supplied",
+        "parameters": [
+          {
+            "name": "invoice",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "pack"
+          },
+          "402": {
+            "description": "x402 payment required"
+          }
+        }
+      }
+    },
+    "/api/requests": {
+      "post": {
+        "summary": "Business inquiry intake (only when enabled with privacy contact)",
+        "responses": {
+          "201": {
+            "description": "received"
+          },
+          "503": {
+            "description": "intake not enabled"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "summary": "MCP JSON-RPC (initialize, tools/list, tools/call) read/prepare only",
+        "responses": {
+          "200": {
+            "description": "JSON-RPC response"
+          }
+        }
+      }
+    }
+  }
+}

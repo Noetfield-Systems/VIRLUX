@@ -1,12 +1,15 @@
 import http from 'node:http';
 import {offers,makeOrder,advanceOrder,summarizeOrders} from './commercial.mjs';
+import {compare} from './calculator.mjs';
+import {X402,isAddress,makeInvoice,verifyTransfer,receiptFor,x402Config,paymentRequirements} from './x402.mjs';
+import {handleMcp,platformStatus} from './platform.mjs';
 import {readFile, mkdir, writeFile, rename} from 'node:fs/promises';
 import {resolve, dirname} from 'node:path';
 import {randomUUID,timingSafeEqual} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const base=dirname(fileURLToPath(import.meta.url));
-const allowed=new Map([['/','index.html'],['/calculator.mjs','calculator.mjs'],['/request','request.html'],['/discovery.json','discovery.json'],['/llms.txt','llms.txt'],['/workspace','workspace.html'],['/workspace.css','workspace.css'],['/workspace.mjs','workspace.mjs'],['/payment.mjs','payment.mjs'],['/operator','operator.html'],['/operator.mjs','operator.mjs'],['/offers','offers.html'],['/offers.mjs','offers.mjs']]);
-const types={html:'text/html; charset=utf-8',mjs:'text/javascript; charset=utf-8',json:'application/json',txt:'text/plain; charset=utf-8',css:'text/css; charset=utf-8'};
+const allowed=new Map([['/','index.html'],['/calculator.mjs','calculator.mjs'],['/request','request.html'],['/discovery.json','discovery.json'],['/llms.txt','llms.txt'],['/workspace','workspace.html'],['/workspace.css','workspace.css'],['/workspace.mjs','workspace.mjs'],['/payment.mjs','payment.mjs'],['/operator','operator.html'],['/operator.mjs','operator.mjs'],['/offers','offers.html'],['/offers.mjs','offers.mjs'],['/pay','pay.html'],['/pay.mjs','pay.mjs'],['/x402.mjs','x402.mjs'],['/openapi.json','openapi.json'],['/llms-full.txt','llms-full.txt'],['/robots.txt','robots.txt'],['/sitemap.xml','sitemap.xml'],['/.well-known/mcp.json','.well-known/mcp.json']]);
+const types={xml:'application/xml; charset=utf-8',html:'text/html; charset=utf-8',mjs:'text/javascript; charset=utf-8',json:'application/json',txt:'text/plain; charset=utf-8',css:'text/css; charset=utf-8'};
 const stages=['new','qualified','review_booked','partner_referred','closed','lost'];
 export function validateLead(x){
  if(!x||typeof x!=='object'||Array.isArray(x))throw Error('Invalid request');
@@ -20,7 +23,7 @@ export function validateLead(x){
  return {company,email,kind,corridor,volume,consent:true};
 }
 export function createServer({file=resolve(base,'data-private','leads.json'),token=process.env.OPERATOR_TOKEN||''}={}){
- let serial=Promise.resolve();const rate=new Map();
+ let serial=Promise.resolve();const rate=new Map();const invoices=new Map();const payTo=isAddress(process.env.VIRLUX_X402_PAYTO)?process.env.VIRLUX_X402_PAYTO:null;
  const load=async()=>{try{return JSON.parse(await readFile(file,'utf8'))}catch(e){if(e.code==='ENOENT')return [];throw e}};
  const change=fn=>{const p=serial.then(async()=>{const rows=await load();const value=fn(rows);await mkdir(dirname(file),{recursive:true,mode:0o700});const tmp=file+'.'+randomUUID()+'.tmp';await writeFile(tmp,JSON.stringify(rows),{mode:0o600});await rename(tmp,file);return value});serial=p.catch(()=>{});return p};
  const authed=req=>{const a=Buffer.from(req.headers.authorization||''),b=Buffer.from('Bearer '+token);return token.length>=24&&a.length===b.length&&timingSafeEqual(a,b)};
@@ -57,6 +60,19 @@ export function createServer({file=resolve(base,'data-private','leads.json'),tok
      const id=path.split('/').at(-1);const row=await change(rows=>{const r=rows.find(v=>v.id===id);if(!r)return null;r.stage=x.stage;r.updatedAt=new Date().toISOString();return r});return send(res,row?200:404,row||{error:'Not found'});
     }
    }
+
+   if(req.method==='GET'&&path==='/api/status')return send(res,200,platformStatus({payTo}));
+   if(req.method==='GET'&&path==='/api/x402')return send(res,200,x402Config(payTo));
+   if(req.method==='POST'&&path==='/mcp'){let b;try{b=await body(req)}catch{return send(res,400,{jsonrpc:'2.0',id:null,error:{code:-32700,message:'Parse error'}})}const out=handleMcp(b,{compare,offers,x402Config:()=>x402Config(payTo),paymentRequirements,payTo,status:()=>platformStatus({payTo})});if(!out){res.writeHead(202);return res.end()}return send(res,200,out)}
+   if(req.method==='POST'&&path==='/api/x402/invoices'){let x;try{x=await body(req)}catch{return send(res,400,{error:'Invalid JSON'})}let inv;try{inv=makeInvoice({offerId:x.offerId,payTo,id:randomUUID()})}catch(e){return send(res,400,{error:e.message})}invoices.set(inv.id,inv);return send(res,201,inv)}
+   if(path.startsWith('/api/x402/invoices/')){const parts=path.split('/');const inv=invoices.get(parts[4]);if(!inv)return send(res,404,{error:'Invoice not found'});
+    if(req.method==='GET'&&parts.length===5)return send(res,200,inv);
+    if(req.method==='POST'&&parts[5]==='verify'){if(inv.status==='paid')return send(res,200,{invoice:inv,receipt:inv.receipt});let x;try{x=await body(req)}catch{return send(res,400,{error:'Invalid JSON'})}
+     if(x.simulated===true){if(inv.mode!=='simulated')return send(res,400,{error:'Simulated verification is only available for simulated invoices'});inv.receipt=receiptFor(inv,{simulated:true})}
+     else{if(inv.mode!=='testnet')return send(res,400,{error:'Invoice is simulated; no payTo configured yet (founder gate)'});if(!/^0x[0-9a-fA-F]{64}$/.test(x.txHash||''))return send(res,400,{error:'Valid Base Sepolia tx hash required'});if([...invoices.values()].some(v=>v.id!==inv.id&&v.txHash===x.txHash))return send(res,409,{error:'Transaction already used for another invoice'});let receipt;try{const r=await fetch(process.env.VIRLUX_BASE_SEPOLIA_RPC||X402.rpcDefault,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_getTransactionReceipt',params:[x.txHash]})});receipt=(await r.json()).result}catch{return send(res,502,{error:'Base Sepolia RPC unavailable; retry'})}const v=verifyTransfer(receipt,inv);if(!v.ok)return send(res,400,{error:'Payment not verified: '+v.reason});inv.txHash=x.txHash;inv.receipt=receiptFor(inv,{txHash:x.txHash,verification:v})}
+     inv.status='paid';return send(res,200,{invoice:inv,receipt:inv.receipt})}
+    return send(res,404,{error:'Not found'})}
+   if(req.method==='GET'&&path==='/api/x402/protected/cost-review-pack'){const q=new URL(req.url,'http://localhost').searchParams.get('invoice');const inv=q&&invoices.get(q);if(inv&&inv.status==='paid')return send(res,200,{pack:'VIRLUX cost-review pack (sandbox)',checklist:['Collect redacted invoice economics','Compare all-in cost on identical amount/corridor/timestamp','Record maker/checker approval','Reconcile partner settlement reference'],receipt:inv.receipt,livePayment:false});const reqs={x402Version:2,error:'Payment required',accepts:[paymentRequirements({offerId:'platform_test',payTo})]};res.writeHead(402,{'content-type':'application/json','cache-control':'no-store','PAYMENT-REQUIRED':Buffer.from(JSON.stringify(reqs)).toString('base64')});return res.end(JSON.stringify(reqs))}
    if(req.method==='GET'&&allowed.has(path)){const name=allowed.get(path);res.writeHead(200,{'content-type':types[name.split('.').at(-1)],'cache-control':'no-store'});return res.end(await readFile(resolve(base,name)))}
    return send(res,404,{error:'Not found'});
   }catch{return send(res,500,{error:'Unable to complete request'})}
